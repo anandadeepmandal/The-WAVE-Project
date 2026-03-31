@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAVE | Freshwater OneHealth Alliance</title>
+  <meta name="description" content="WAVE (Water, Alliance for Vital Ecosystems): A Freshwater OneHealth Alliance connecting aquatic ecosystem services to community wellbeing across EUniWell regions." />
+  <style>
+    :root {
+      --bg: #07131a;
+      --bg-soft: #0d1f27;
+      --panel: rgba(255,255,255,0.06);
+      --panel-strong: rgba(255,255,255,0.09);
+      --text: #ecf7f6;
+      --muted: #b8d4d0;
+      --line: rgba(255,255,255,0.12);
+      --accent: #35d1b5;
+      --accent-2: #72b8ff;
+      --warning: #ffd166;
+      --good: #7ae582;
+      --shadow: 0 20px 50px rgba(0,0,0,0.25);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(53,209,181,0.14), transparent 28%),
+        radial-gradient(circle at top right, rgba(114,184,255,0.16), transparent 30%),
+        linear-gradient(180deg, #08131a 0%, #0b1a22 45%, #09141b 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
+    .section { padding: 4.5rem 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7,19,26,0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06212a;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 0.3rem 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .hero {
+      padding: 5.5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 1rem; line-height: 1.15; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); letter-spacing: -0.02em; }
+    h3 { font-size: 1.2rem; }
+    p { margin: 0 0 1rem; color: var(--muted); }
+
+    .lead {
+      font-size: 1.12rem;
+      max-width: 60ch;
+    }
+
+    .hero-panel,
+    .card,
+    .phase-card,
+    .budget-card,
+    .partner-card,
+    .timeline-card,
+    .contact-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel {
+      padding: 1.4rem;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.3rem;
+    }
+
+    .metric {
+      padding: 1rem;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .metric .value {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+
+    .metric small {
+      display: block;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.5rem 0 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #5af3d1);
+      color: #042028;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      border-color: var(--line);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .grid-3,
+    .grid-4,
+    .partners-grid,
+    .output-grid,
+    .timeline-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .output-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .timeline-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card, .budget-card, .partner-card, .timeline-card, .contact-card {
+      padding: 1.3rem;
+    }
+
+    .card strong,
+    .partner-card strong,
+    .timeline-card strong {
+      color: #fff;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      padding: 0.45rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #dff9f4;
+      background: rgba(53,209,181,0.12);
+      border: 1px solid rgba(53,209,181,0.25);
+    }
+
+    .phase-wrap {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .phase-tabs {
+      display: grid;
+      gap: 0.8rem;
+      position: sticky;
+      top: 98px;
+    }
+
+    .phase-tab {
+      width: 100%;
+      text-align: left;
+      padding: 1rem;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .phase-tab.active {
+      background: linear-gradient(135deg, rgba(53,209,181,0.18), rgba(114,184,255,0.12));
+      border-color: rgba(83, 229, 201, 0.35);
+    }
+
+    .phase-card {
+      padding: 1.5rem;
+      min-height: 420px;
+    }
+
+    .phase-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .phase-meta span {
+      font-size: 0.85rem;
+      color: #dff9f4;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      background: rgba(255,255,255,0.03);
+    }
+
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    ul.clean li {
+      padding: 0.95rem 1rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+
+    .budget-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr 0.8fr 1fr;
+      gap: 1rem;
+    }
+
+    .budget-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin: 0.7rem 0 0.3rem;
+    }
+
+    .budget-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .partner-card {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .partner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .partner-role {
+      color: #dff9f4;
+      background: rgba(53,209,181,0.12);
+      border: 1px solid rgba(53,209,181,0.25);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .output-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(53,209,181,0.15), rgba(114,184,255,0.15));
+      border: 1px solid var(--line);
+      margin-bottom: 0.9rem;
+      font-weight: 800;
+    }
+
+    .timeline-card {
+      min-height: 180px;
+    }
+
+    .timeline-card .month {
+      color: var(--warning);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .footer {
+      padding: 2.5rem 0 4rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1rem;
+    }
+
+    .muted-note {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .small { font-size: 0.9rem; }
+    .text-accent { color: #dff9f4; }
+    .highlight { color: #fff; }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
+      margin: 1.2rem 0;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .phase-wrap,
+      .footer-grid,
+      .budget-grid,
+      .grid-3,
+      .grid-4,
+      .partners-grid,
+      .output-grid,
+      .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .phase-tabs {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav { align-items: flex-start; padding: 0.8rem 0; }
+      .nav-links { gap: 0.65rem 1rem; }
+      .metric-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 4rem; }
+      .section { padding: 3.3rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <div class="brand-mark">≈</div>
+        <div>
+          <div>WAVE</div>
+          <div class="small" style="color: var(--muted); font-weight: 500;">Freshwater OneHealth Alliance</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#objectives">Objectives</a>
+        <a href="#phases">Phases</a>
+        <a href="#partners">Partners</a>
+        <a href="#budget">Budget</a>
+        <a href="#outputs">Outputs</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">EUniWell Seed Funding Call · Dec 2025 – Nov 2026</span>
+          <h1>Connecting freshwater ecosystem services to <span class="highlight">community wellbeing</span>.</h1>
+          <p class="lead">
+            WAVE builds a Freshwater OneHealth evidence base by linking European aquatic ecosystem indicators with public health and wellbeing metrics across EUniWell regions. The project integrates data, maps risks and opportunities, and develops a pilot visualization framework for policy and research.
+          </p>
+          <p>
+            Led by Universidade de Santiago de Compostela with the University of Birmingham, the University of Cologne, and Linnaeus University, WAVE combines ecology, AI, public health, and data stewardship to seed a future Horizon Europe proposal.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Aquatic OneHealth</span>
+            <span class="tag">Freshwater</span>
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Early Warning</span>
+            <span class="tag">Wellbeing</span>
+            <span class="tag">Policy Evidence</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#phases">Explore project phases</a>
+            <a class="btn btn-secondary" href="#outputs">View expected results</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <h3>Project at a glance</h3>
+          <p class="small">A one-page public-facing overview designed for GitHub Pages hosting and stakeholder communication.</p>
+          <div class="metric-grid">
+            <div class="metric">
+              <div class="value">2010–2023</div>
+              <small>Environmental and health data integration window</small>
+            </div>
+            <div class="metric">
+              <div class="value">4</div>
+              <small>Core EUniWell partner institutions</small>
+            </div>
+            <div class="metric">
+              <div class="value">€24,983.88</div>
+              <small>Requested seed funding</small>
+            </div>
+            <div class="metric">
+              <div class="value">12 months</div>
+              <small>Project duration from Dec 2025 to Nov 2026</small>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <p class="small">
+            <strong class="text-accent">Core proposition:</strong> current environmental and health surveillance systems remain fragmented. WAVE creates a foundation for integrated monitoring, exploratory analytics, and policy-relevant evidence on freshwater-health linkages.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Why this matters</span>
+            <h2>A new freshwater evidence architecture for OneHealth</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Environmental challenge</h3>
+            <p>European freshwater systems are under pressure from climate change, pollution, eutrophication, drought, and habitat modification, with implications for ecosystem service loss and water resilience.</p>
+          </article>
+          <article class="card">
+            <h3>Health challenge</h3>
+            <p>Degraded aquatic systems are linked to waterborne disease, vector-borne risks, and wider wellbeing impacts, yet these relationships remain weakly quantified at scale.</p>
+          </article>
+          <article class="card">
+            <h3>System gap</h3>
+            <p>Environmental assessments and health surveillance often operate in separate silos. WAVE addresses this fragmentation with harmonized datasets, exploratory evidence mapping, and a pilot dashboard concept.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="objectives" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Project objectives</span>
+            <h2>Five strategic objectives</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>01 · Data integration</h3>
+            <p>Harmonize European freshwater and health datasets at NUTS-2/3 level to create a credible foundation for future analytical work.</p>
+          </article>
+          <article class="card">
+            <h3>02 · Evidence scoping</h3>
+            <p>Map ecosystem–health linkages, identify thresholds and inequities, and define the current state of evidence and uncertainty.</p>
+          </article>
+          <article class="card">
+            <h3>03 · Pilot visualization</h3>
+            <p>Develop an initial framework for interactive visualization of integrated environmental and health indicators.</p>
+          </article>
+          <article class="card">
+            <h3>04 · Policy relevance</h3>
+            <p>Generate an actionable scoping brief aligned with Water Framework Directive and River Basin Management Planning cycles.</p>
+          </article>
+          <article class="card">
+            <h3>05 · Network building</h3>
+            <p>Establish an EUniWell Aquatic OneHealth network with clear pathways for collaboration, student engagement, and future funding.</p>
+          </article>
+          <article class="card">
+            <h3>Cross-cutting value</h3>
+            <p>Bring together freshwater ecology, public health, limnology, AI/analytics, and FAIR data stewardship within one shared project architecture.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="phases" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Work plan</span>
+            <h2>Interactive project phases</h2>
+            <p>Select a phase to view its core activities and purpose.</p>
+          </div>
+        </div>
+
+        <div class="phase-wrap">
+          <div class="phase-tabs">
+            <button class="phase-tab active" data-phase="phase1">Phase 1 · Data discovery</button>
+            <button class="phase-tab" data-phase="phase2">Phase 2 · Evidence scoping</button>
+            <button class="phase-tab" data-phase="phase3">Phase 3 · Visualization</button>
+            <button class="phase-tab" data-phase="phase4">Phase 4 · Synthesis</button>
+          </div>
+
+          <div class="phase-card" id="phase-display"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="partners" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Consortium</span>
+            <h2>Four core institutions, one shared framework</h2>
+          </div>
+        </div>
+
+        <div class="partners-grid">
+          <article class="partner-card">
+            <div class="partner-top">
+              <strong>Universidade de Santiago de Compostela</strong>
+              <span class="partner-role">Coordinator</span>
+            </div>
+            <p>Freshwater ecology, governance, coordination, synthesis, and dissemination leadership.</p>
+            <p class="small"><strong>Main contact:</strong> Prof. Manel Leira</p>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-top">
+              <strong>University of Birmingham</strong>
+              <span class="partner-role">AI & Dashboard</span>
+            </div>
+            <p>Data engineering, exploratory AI/ML pathways, and dashboard design for integrated freshwater-health evidence.</p>
+            <p class="small"><strong>Leads:</strong> Dr Iestyn Stead, Dr Anandadeep Mandal</p>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-top">
+              <strong>University of Cologne</strong>
+              <span class="partner-role">Public Health</span>
+            </div>
+            <p>Health indicator validation, evidence-based medicine framing, scoping review, and evidence mapping.</p>
+            <p class="small"><strong>Main contact:</strong> Dr Claire Iannizzi</p>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-top">
+              <strong>Linnaeus University</strong>
+              <span class="partner-role">FAIR Data</span>
+            </div>
+            <p>Limnology, citizen science and data stewardship, FAIR-ready structures, and student engagement coordination.</p>
+            <p class="small"><strong>Main contact:</strong> Dr Samuel Hylander</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="budget" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Budget structure</span>
+            <h2>How the seed funding is allocated</h2>
+          </div>
+        </div>
+
+        <div class="budget-grid">
+          <article class="budget-card">
+            <h3>Personnel</h3>
+            <div class="value" style="font-size: 2rem; font-weight: 800;">€15,367.00</div>
+            <div class="budget-bar"><span style="width: 62%"></span></div>
+            <p class="small">62% of total budget</p>
+            <p class="small">Supports research capacity across coordination, ecology, analytics, limnology, and evidence mapping.</p>
+          </article>
+
+          <article class="budget-card">
+            <h3>Travel</h3>
+            <div class="value" style="font-size: 2rem; font-weight: 800;">€4,500.00</div>
+            <div class="budget-bar"><span style="width: 18%"></span></div>
+            <p class="small">18% of total budget</p>
+            <p class="small">Essential face-to-face coordination for technical integration, stakeholder exchange, and synthesis work.</p>
+          </article>
+
+          <article class="budget-card">
+            <h3>Equipment</h3>
+            <div class="value" style="font-size: 2rem; font-weight: 800;">€725.00</div>
+            <div class="budget-bar"><span style="width: 3%"></span></div>
+            <p class="small">3% of total budget</p>
+            <p class="small">Computing upgrades to support processing, analytics, and visualization tasks.</p>
+          </article>
+
+          <article class="budget-card">
+            <h3>Other costs</h3>
+            <div class="value" style="font-size: 2rem; font-weight: 800;">€4,391.88</div>
+            <div class="budget-bar"><span style="width: 18%"></span></div>
+            <p class="small">18% of total budget</p>
+            <p class="small">Covers data access, cloud resources, repository setup, policy brief design, and platform tools.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="outputs" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Expected results</span>
+            <h2>Six concrete deliverables</h2>
+          </div>
+        </div>
+
+        <div class="output-grid">
+          <article class="card">
+            <div class="output-icon">01</div>
+            <h3>Integrated FAIR-ready database</h3>
+            <p>A documented structure for freshwater, health, and wellbeing indicators across EU-27 and EUniWell regional levels.</p>
+          </article>
+          <article class="card">
+            <div class="output-icon">02</div>
+            <h3>Scoping review and evidence map</h3>
+            <p>A synthesis of water-health linkages, data limitations, methodological patterns, and future research opportunities.</p>
+          </article>
+          <article class="card">
+            <div class="output-icon">03</div>
+            <h3>Visualization prototype</h3>
+            <p>A proof-of-concept dashboard framework enabling users to explore trends and integrated indicators.</p>
+          </article>
+          <article class="card">
+            <div class="output-icon">04</div>
+            <h3>Synthesis report</h3>
+            <p>A structured report outlining results, limitations, and pathways toward predictive and decision-support tools.</p>
+          </article>
+          <article class="card">
+            <div class="output-icon">05</div>
+            <h3>Policy and scoping briefs</h3>
+            <p>Concise outputs aligned with water policy and river basin planning cycles to support translation into practice.</p>
+          </article>
+          <article class="card">
+            <div class="output-icon">06</div>
+            <h3>Future funding concept note</h3>
+            <p>A launchpad for Horizon Europe, Water4All, Erasmus+, LIFE, Interreg, and regional co-funding pathways.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Delivery roadmap</span>
+            <h2>Twelve-month implementation timeline</h2>
+          </div>
+        </div>
+
+        <div class="timeline-grid">
+          <article class="timeline-card">
+            <span class="month">Months 1–4</span>
+            <strong>Discovery & harmonisation</strong>
+            <p>Data assembly from WISE/EEA, Copernicus, national sources, and public health indicator systems.</p>
+          </article>
+          <article class="timeline-card">
+            <span class="month">Months 3–10</span>
+            <strong>Evidence scoping</strong>
+            <p>Scoping review, knowledge mapping, and feasibility assessment of future analytical methods.</p>
+          </article>
+          <article class="timeline-card">
+            <span class="month">Months 9–10</span>
+            <strong>Pilot visualization</strong>
+            <p>Interactive exploration concept and stakeholder scoping on indicators, usability, and future functionality.</p>
+          </article>
+          <article class="timeline-card">
+            <span class="month">Months 11–12</span>
+            <strong>Synthesis & next steps</strong>
+            <p>Final report, policy briefing, closing workshop, and next-stage concept development for larger funding calls.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container footer-grid">
+        <article class="contact-card">
+          <span class="eyebrow">Project identity</span>
+          <h2>WAVE</h2>
+          <p><strong>Freshwater OneHealth Alliance: Connecting Aquatic Ecosystem Services to Community Wellbeing</strong></p>
+          <p class="muted-note">Thematic focus: Health and Well-Being; Environmental Change and Well-Being</p>
+          <p class="muted-note">Project categories: Research · Policy Development · Educational Offer</p>
+        </article>
+
+        <article class="contact-card">
+          <span class="eyebrow">Primary contact</span>
+          <h3>Prof. Manel Leira</h3>
+          <p>Universidade de Santiago de Compostela</p>
+          <p><a href="mailto:manel.leira@usc.es">manel.leira@usc.es</a></p>
+          <div class="divider"></div>
+          <h3>Dr Anandadeep Mandal</h3>
+          <p>University of Birmingham</p>
+          <p><a href="mailto:a.mandal@bham.ac.uk">a.mandal@bham.ac.uk</a></p>
+          <div class="divider"></div>
+          <p class="small">Additional partners include the University of Birmingham, the University of Cologne, and Linnaeus University, with engagement from students, academics, policymakers, and water managers.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="muted-note"> T H E   W A V E   P R O J E C T</p>
+    </div>
+  </footer>
+
+  <script>
+    const phaseData = {
+      phase1: {
+        title: 'Phase 1 — Data discovery, licensing and harmonisation',
+        meta: ['Months 1–4', 'Data foundation', 'NUTS-2/3 standardisation'],
+        intro: 'The first phase establishes the project’s technical foundation by assembling, validating, and standardising environmental and health data sources across the participating regions.',
+        items: [
+          'Assemble 2010–2023 environmental indicators from WISE/EEA, Copernicus water quality sources, and national monitoring systems.',
+          'Link these indicators to EUROSTAT, WHO, ECDC, and related health and wellbeing datasets.',
+          'Standardise all relevant variables to NUTS-2/3 geographic levels for later comparison and analysis.',
+          'Develop a metadata registry, conduct QA/QC, identify gaps, and complete ethical and governance review.'
+        ]
+      },
+      phase2: {
+        title: 'Phase 2 — Evidence scoping and mapping',
+        meta: ['Months 3–10', 'Scoping review', 'Methodological feasibility'],
+        intro: 'This phase maps existing evidence linking freshwater system conditions to human health and wellbeing outcomes, while clarifying uncertainty, regional gaps, and analytical opportunities.',
+        items: [
+          'Review associations between water quality indicators such as nutrients, dissolved oxygen, algal blooms, and pathogen markers and public health outcomes.',
+          'Build an evidence map showing methodological approaches, regional coverage, strengths, and blind spots.',
+          'Identify key inequities, thresholds, and research gaps across European freshwater-health linkages.',
+          'Assess the feasibility of future advanced methods including multilevel models, GAMs, and causal designs.'
+        ]
+      },
+      phase3: {
+        title: 'Phase 3 — Exploratory visualization and feasibility',
+        meta: ['Months 9–10', 'Dashboard concept', 'Stakeholder scoping'],
+        intro: 'The project then translates integrated evidence into a visual exploration framework that can guide future decision-support and predictive tool development.',
+        items: [
+          'Develop a pilot visualization structure to showcase integrated freshwater, health, and wellbeing indicators.',
+          'Use interactive plots and dashboard components to make trends, comparisons, and emerging signals easier to interpret.',
+          'Run a stakeholder scoping exercise to understand priority indicators and useful features.',
+          'Test the practical feasibility of future predictive tools and early-warning models.'
+        ]
+      },
+      phase4: {
+        title: 'Phase 4 — Synthesis and future directions',
+        meta: ['Months 11–12', 'Policy translation', 'Follow-on funding'],
+        intro: 'The final phase consolidates project learning, translates it into policy-relevant outputs, and prepares the next stage of larger-scale collaborative funding.',
+        items: [
+          'Draft a synthesis report covering project results, limitations, and a framework for progressing toward predictive tools.',
+          'Produce a concept note for follow-up research targeting future European and partnership funding streams.',
+          'Create policy and scoping briefs aligned with WFD and RBMP cycles.',
+          'Disseminate findings through a closing workshop and network-building activities.'
+        ]
+      }
+    };
+
+    const display = document.getElementById('phase-display');
+    const tabs = Array.from(document.querySelectorAll('.phase-tab'));
+
+    function renderPhase(key) {
+      const phase = phaseData[key];
+      display.innerHTML = `
+        <div class="phase-meta">${phase.meta.map(item => `<span>${item}</span>`).join('')}</div>
+        <h3>${phase.title}</h3>
+        <p>${phase.intro}</p>
+        <ul class="clean">${phase.items.map(item => `<li>${item}</li>`).join('')}</ul>
+      `;
+      tabs.forEach(tab => tab.classList.toggle('active', tab.dataset.phase === key));
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => renderPhase(tab.dataset.phase));
+    });
+
+    renderPhase('phase1');
+
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = [...navLinks].map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
